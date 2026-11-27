@@ -1,6 +1,8 @@
 "use client";
 
+import { SetupVisualizer } from "@/components/SetupVisualizer";
 import { useState, useEffect } from "react";
+import { SetupVisualizer } from "@/components/SetupVisualizer";
 import {
   Sparkles,
   ExternalLink,
@@ -533,7 +535,7 @@ export default function HomePage() {
                 )}
               </div>
               <p className="mt-1 font-mono text-[11px] text-zinc-500">
-                Select items you already have on your desk—we will exclude them and put 100% of your budget into the remaining setup.
+                Select items you already have on your deskâ€”we will exclude them and put 100% of your budget into the remaining setup.
               </p>
 
               <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -650,6 +652,15 @@ export default function HomePage() {
                 </button>
               </div>
             </div>
+
+            {/* Live Visual Setup Preview */}
+            <SetupVisualizer
+              title={setup.title}
+              aesthetic={setup.aesthetic}
+              deskSize={setup.deskSize}
+              useCase={setup.useCase}
+              items={setup.items}
+            />
 
             {/* Component Matrix */}
             <div className="grid gap-px bg-zinc-800 border border-zinc-800 md:grid-cols-2">
