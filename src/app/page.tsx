@@ -334,6 +334,24 @@ export default function HomePage() {
     setTimeout(() => setJustSaved(false), 2000);
   }
 
+  function handleDeleteArchive(idToDelete: string, e?: React.MouseEvent) {
+    if (e) e.stopPropagation();
+    setSavedSetups((prev: any[]) => {
+      const updated = prev.filter((s: any) => s.id !== idToDelete);
+      try {
+        localStorage.setItem("deskcraft_saved_setups", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  }
+
+  function handleClearAllArchives() {
+    setSavedSetups([]);
+    try {
+      localStorage.removeItem("deskcraft_saved_setups");
+    } catch {}
+  }
+
   return (
     <main className="min-h-screen bg-[#050505] text-zinc-100 pb-28 selection:bg-white selection:text-black">
       {/* Subtle architectural background grid */}
@@ -535,13 +553,31 @@ export default function HomePage() {
                 )}
               </div>
               <p className="mt-1 font-mono text-[11px] text-zinc-500">
-                Select items you already have on your deskÃ¢â‚¬â€we will exclude them and put 100% of your budget into the remaining setup.
+                Select items you already have on your deskÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Âwe will exclude them and put 100% of your budget into the remaining setup.
               </p>
 
               <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {ALL_CATEGORIES.map((cat) => {
                   const isOwned = ownedCategories.includes(cat.key);
-                  return (
+                  function handleDeleteArchive(idToDelete: string, e?: React.MouseEvent) {
+    if (e) e.stopPropagation();
+    setSavedSetups((prev: any[]) => {
+      const updated = prev.filter((s: any) => s.id !== idToDelete);
+      try {
+        localStorage.setItem("deskcraft_saved_setups", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  }
+
+  function handleClearAllArchives() {
+    setSavedSetups([]);
+    try {
+      localStorage.removeItem("deskcraft_saved_setups");
+    } catch {}
+  }
+
+  return (
                     <button
                       key={cat.key}
                       type="button"
@@ -675,7 +711,25 @@ export default function HomePage() {
                 const bestListing = item.product.listings[0];
                 const isSwapOpen = openSwapCardId === item.id;
 
-                return (
+                function handleDeleteArchive(idToDelete: string, e?: React.MouseEvent) {
+    if (e) e.stopPropagation();
+    setSavedSetups((prev: any[]) => {
+      const updated = prev.filter((s: any) => s.id !== idToDelete);
+      try {
+        localStorage.setItem("deskcraft_saved_setups", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  }
+
+  function handleClearAllArchives() {
+    setSavedSetups([]);
+    try {
+      localStorage.removeItem("deskcraft_saved_setups");
+    } catch {}
+  }
+
+  return (
                   <div
                     key={item.id}
                     className="flex flex-col justify-between bg-[#09090B] p-6 transition hover:bg-zinc-950"
@@ -752,7 +806,25 @@ export default function HomePage() {
                                 const altPrice =
                                   alt.listings?.[0]?.priceInr ??
                                   alt.estimatedPriceInr;
-                                return (
+                                function handleDeleteArchive(idToDelete: string, e?: React.MouseEvent) {
+    if (e) e.stopPropagation();
+    setSavedSetups((prev: any[]) => {
+      const updated = prev.filter((s: any) => s.id !== idToDelete);
+      try {
+        localStorage.setItem("deskcraft_saved_setups", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+  }
+
+  function handleClearAllArchives() {
+    setSavedSetups([]);
+    try {
+      localStorage.removeItem("deskcraft_saved_setups");
+    } catch {}
+  }
+
+  return (
                                   <button
                                     key={aIdx}
                                     type="button"
