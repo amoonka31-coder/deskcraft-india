@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum ComponentCategory {
+  MONITOR
+  KEYBOARD
+  MOUSE
+  DESK_MAT
+  AUDIO
+  LIGHTING
+  DESK
+  CHAIR
+  PC_LAPTOP
+  ACCESSORIES
+}
+
+model DeskSetup {
+  id            String   @id @default(uuid())
+  title         String
+  budgetInr     Int
+  aesthetic     String
+  useCase       String
+  totalPriceInr Int
+  createdAt     DateTime @default(now())
+  items         SetupItem[]
+}
+
+model SetupItem {
+  id          String            @id @default(uuid())
+  setupId     String
+  setup       DeskSetup         @relation(fields: [setupId], references: [id], onDelete: Cascade)
+  category    ComponentCategory
+  productId   String
+  product     Product           @relation(fields: [productId], references: [id])
+}
+
+model Product {
+  id          String            @id @default(uuid())
+  name        String
+  brand       String
+  category    ComponentCategory
+  imageUrl    String?
+  specsJson   String?
+  listings    RetailerListing[]
+  setupItems  SetupItem[]
+}
+
+model RetailerListing {
+  id           String   @id @default(uuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  retailerName String
+  priceInr     Int
+  productUrl   String?
+  inStock      Boolean  @default(true)
+  lastChecked  DateTime @default(now())
+}
