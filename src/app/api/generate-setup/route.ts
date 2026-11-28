@@ -140,7 +140,7 @@ ${ownedCategories.length ? `Exclude owned: [${ownedCategories.join(", ")}].` : "
 Pick 1 real Indian-market product for each of these ${chosenCategories.length} categories [${chosenCategories.join(", ")}] matching these target prices: ${allocationGuide}.
 Include 1 concise alternative per item.`;
 
-    const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+    const models = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
     let rawText = "";
     let lastErr: any;
 
